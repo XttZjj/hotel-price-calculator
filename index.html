@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>房价计算器</title>
+
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      background:#f5f5f5;
+      padding:40px;
+    }
+
+    .card{
+      max-width:600px;
+      margin:auto;
+      background:white;
+      padding:24px;
+      border-radius:16px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h2{
+      margin-top:0;
+    }
+
+    .row{
+      margin-bottom:16px;
+    }
+
+    label{
+      display:block;
+      margin-bottom:6px;
+      font-weight:bold;
+    }
+
+    input{
+      width:100%;
+      padding:10px;
+      border:1px solid #ccc;
+      border-radius:8px;
+      box-sizing:border-box;
+    }
+
+    button{
+      width:100%;
+      padding:12px;
+      border:none;
+      border-radius:10px;
+      background:#007bff;
+      color:white;
+      font-size:16px;
+      cursor:pointer;
+    }
+
+    button:hover{
+      background:#0056b3;
+    }
+
+    .result{
+      margin-top:24px;
+      padding:16px;
+      background:#f0f7ff;
+      border-radius:10px;
+      font-size:18px;
+      line-height:1.8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>酒店房价计算器</h2>
+
+    <div class="row">
+      <label>前两位成人价格（每人）</label>
+      <input type="number" id="price12" value="5610">
+    </div>
+
+    <div class="row">
+      <label>第三位及以后成人价格（每人）</label>
+      <input type="number" id="price34" value="4748">
+    </div>
+
+    <div class="row">
+      <label>成人人数</label>
+      <input type="number" id="adult" value="4">
+    </div>
+
+    <div class="row">
+      <label>小孩人数</label>
+      <input type="number" id="child" value="1">
+    </div>
+
+    <button onclick="calculate()">
+      计算价格
+    </button>
+
+    <div class="result" id="result">
+      请填写信息后点击计算
+    </div>
+  </div>
+
+  <script>
+    function calculate(){
+
+      const price12 = Number(document.getElementById("price12").value);
+      const price34 = Number(document.getElementById("price34").value);
+
+      const adult = Number(document.getElementById("adult").value);
+      const child = Number(document.getElementById("child").value);
+
+      let total = 0;
+
+      // 前两位成人
+      if (adult <= 2) {
+        total = adult * price12;
+      }
+      else {
+        total =
+          2 * price12 +
+          (adult - 2) * price34;
+      }
+
+      // 小孩半价
+      total += child * price34 * 0.5;
+
+      document.getElementById("result").innerHTML = `
+        成人：${adult} 人<br>
+        小孩：${child} 人<br>
+        总价：¥ ${total.toFixed(2)}
+      `;
+    }
+  </script>
+
+</body>
+</html>
